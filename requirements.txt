@@ -1,0 +1,7 @@
+pydantic
+networkx
+requests
+streamlit
+openai
+anthropic
+
