@@ -1,0 +1,9 @@
+{
+  "num_nodes": 135,
+  "num_edges": 191,
+  "by_kind": {
+    "entity": 36,
+    "claim": 76,
+    "source": 23
+  }
+}

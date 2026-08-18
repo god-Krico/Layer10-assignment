@@ -6,9 +6,22 @@ from typing import List
 
 import streamlit as st
 
-from layer10_memory.graph import MemoryGraph
-from layer10_memory.ontology import Claim, Entity, SourceMetadata
-from layer10_memory.retrieval import search_memory
+from ai_memory.graph import MemoryGraph
+from ai_memory.ontology import Claim, Entity, SourceMetadata
+from ai_memory.retrieval import search_memory
+
+
+def _default_graph_path() -> str:
+    """
+    Prefer a locally-built graph if present; otherwise fall back to the
+    checked-in example graph in examples/, so a fresh clone (or a Streamlit
+    Community Cloud deploy, where data/ is gitignored and never regenerated)
+    still has something to show without manual setup.
+    """
+    local = Path("data/memory_graph.gpickle")
+    if local.exists():
+        return str(local)
+    return "examples/memory_graph.gpickle"
 
 
 @st.cache_resource
@@ -73,13 +86,13 @@ def build_dot_for_claims(
 
 
 def main() -> None:
-    st.set_page_config(page_title="Layer10 Memory Graph (GitHub Issues)", layout="wide")
+    st.set_page_config(page_title="AI Memory Layer (GitHub Issues)", layout="wide")
     st.title("GitHub Issues Memory Graph")
 
     st.sidebar.header("Data")
     graph_path_str = st.sidebar.text_input(
         "Graph file",
-        value="data/memory_graph.gpickle",
+        value=_default_graph_path(),
         help="Path to the graph file produced by build_graph.py",
     )
     graph_path = Path(graph_path_str)

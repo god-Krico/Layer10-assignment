@@ -95,11 +95,11 @@ class OllamaLLMClient(LLMClient):
 
     Example: install from https://ollama.com, then run:
       ollama pull llama3.2
-    Set L10_OLLAMA_MODEL=llama3.2 or pass model to __init__.
+    Set MEMORY_OLLAMA_MODEL=llama3.2 or pass model to __init__.
     """
 
     def __init__(self, model: str | None = None, base_url: str = "http://localhost:11434") -> None:
-        self._model = model or os.getenv("L10_OLLAMA_MODEL", "llama3.2")
+        self._model = model or os.getenv("MEMORY_OLLAMA_MODEL", "llama3.2")
         self._base_url = base_url.rstrip("/")
 
     def generate_json(self, system_prompt: str, user_prompt: str) -> str:
@@ -124,17 +124,17 @@ def get_default_llm() -> LLMClient:
     """
     Factory that selects an LLM provider based on environment.
 
-    - L10_LLM_PROVIDER=openai|anthropic|ollama (default: openai)
+    - MEMORY_LLM_PROVIDER=openai|anthropic|ollama (default: openai)
     - ollama: no key needed; requires Ollama running locally.
     """
-    provider = os.getenv("L10_LLM_PROVIDER", "openai").lower()
+    provider = os.getenv("MEMORY_LLM_PROVIDER", "openai").lower()
     if provider == "anthropic":
         return AnthropicLLMClient()
     if provider == "openai":
         return OpenAILLMClient()
     if provider == "ollama":
         return OllamaLLMClient()
-    raise ValueError(f"Unsupported L10_LLM_PROVIDER: {provider}. Use: openai, anthropic, or ollama.")
+    raise ValueError(f"Unsupported MEMORY_LLM_PROVIDER: {provider}. Use: openai, anthropic, or ollama.")
 
 
 def extract_json_from_text(text: str) -> str:

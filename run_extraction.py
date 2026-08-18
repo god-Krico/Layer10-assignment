@@ -5,13 +5,13 @@ import json
 from pathlib import Path
 from typing import Any, List
 
-from layer10_memory.extraction import (
+from ai_memory.extraction import (
     ExtractionOutput,
     extract_from_source,
     extract_from_source_rule_based,
 )
-from layer10_memory.llm_client import OllamaLLMClient, get_default_llm
-from layer10_memory.ontology import SourceMetadata
+from ai_memory.llm_client import OllamaLLMClient, get_default_llm
+from ai_memory.ontology import SourceMetadata
 
 
 def main() -> None:

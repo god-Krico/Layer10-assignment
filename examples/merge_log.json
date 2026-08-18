@@ -1,0 +1,540 @@
+[
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "a9e0ab6fb43b827f",
+    "duplicate_name": "sergiopaniego",
+    "canonical_id": "a9e0ab6fb43b827f",
+    "canonical_name": "sergiopaniego",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "a9e0ab6fb43b827f",
+    "duplicate_name": "sergiopaniego",
+    "canonical_id": "a9e0ab6fb43b827f",
+    "canonical_name": "sergiopaniego",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "5f18e4dcf4041b2e",
+    "duplicate_name": "davidnichols-ops",
+    "canonical_id": "5f18e4dcf4041b2e",
+    "canonical_name": "davidnichols-ops",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "7d4f07b9359a2dce",
+    "duplicate_name": "github-actions[bot]",
+    "canonical_id": "7d4f07b9359a2dce",
+    "canonical_name": "github-actions[bot]",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "9f687bc8d4900369",
+    "duplicate_name": "zucchini-nlp",
+    "canonical_id": "9f687bc8d4900369",
+    "canonical_name": "zucchini-nlp",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "c8f96b7f0081dad1",
+    "duplicate_name": "ydshieh",
+    "canonical_id": "c8f96b7f0081dad1",
+    "canonical_name": "ydshieh",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "7d4f07b9359a2dce",
+    "duplicate_name": "github-actions[bot]",
+    "canonical_id": "7d4f07b9359a2dce",
+    "canonical_name": "github-actions[bot]",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "e0770fd1ae081588",
+    "duplicate_name": "Cyrilvallez",
+    "canonical_id": "9f6489fa4ae44e65",
+    "canonical_name": "CyrilVallez",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "9f687bc8d4900369",
+    "duplicate_name": "zucchini-nlp",
+    "canonical_id": "9f687bc8d4900369",
+    "canonical_name": "zucchini-nlp",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "c5cf5a8ae28a676d",
+    "duplicate_name": "pjordanandrsn",
+    "canonical_id": "c5cf5a8ae28a676d",
+    "canonical_name": "pjordanandrsn",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "c5cf5a8ae28a676d",
+    "duplicate_name": "pjordanandrsn",
+    "canonical_id": "c5cf5a8ae28a676d",
+    "canonical_name": "pjordanandrsn",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "c5cf5a8ae28a676d",
+    "duplicate_name": "pjordanandrsn",
+    "canonical_id": "c5cf5a8ae28a676d",
+    "canonical_name": "pjordanandrsn",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "04b28fb0019f2af5",
+    "duplicate_name": "IlyasMoutawwakil",
+    "canonical_id": "04b28fb0019f2af5",
+    "canonical_name": "IlyasMoutawwakil",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "7d4f07b9359a2dce",
+    "duplicate_name": "github-actions[bot]",
+    "canonical_id": "7d4f07b9359a2dce",
+    "canonical_name": "github-actions[bot]",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "18c8f930c60ea7fb",
+    "duplicate_name": "tarekziade",
+    "canonical_id": "18c8f930c60ea7fb",
+    "canonical_name": "tarekziade",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "18c8f930c60ea7fb",
+    "duplicate_name": "tarekziade",
+    "canonical_id": "18c8f930c60ea7fb",
+    "canonical_name": "tarekziade",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "c8f96b7f0081dad1",
+    "duplicate_name": "ydshieh",
+    "canonical_id": "c8f96b7f0081dad1",
+    "canonical_name": "ydshieh",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "7d4f07b9359a2dce",
+    "duplicate_name": "github-actions[bot]",
+    "canonical_id": "7d4f07b9359a2dce",
+    "canonical_name": "github-actions[bot]",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "person",
+    "duplicate_id": "c8f96b7f0081dad1",
+    "duplicate_name": "ydshieh",
+    "canonical_id": "c8f96b7f0081dad1",
+    "canonical_name": "ydshieh",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "repository",
+    "duplicate_id": "30c6b0c50c5073a7",
+    "duplicate_name": "huggingface/transformers",
+    "canonical_id": "30c6b0c50c5073a7",
+    "canonical_name": "huggingface/transformers",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "issue",
+    "duplicate_id": "fd87b449fc31b763",
+    "duplicate_name": "[serge] integration failure triage - 2026-08-16",
+    "canonical_id": "03dadbbc518fde94",
+    "canonical_name": "[serge] integration failure triage - 2026-08-17",
+    "name_similarity": 0.976,
+    "reason": "name similarity 0.98 >= threshold 0.82"
+  },
+  {
+    "level": "entity",
+    "entity_type": "issue",
+    "duplicate_id": "b8ab555156629fd3",
+    "duplicate_name": "[serge] integration failure triage - 2026-08-15",
+    "canonical_id": "03dadbbc518fde94",
+    "canonical_name": "[serge] integration failure triage - 2026-08-17",
+    "name_similarity": 0.976,
+    "reason": "name similarity 0.98 >= threshold 0.82"
+  },
+  {
+    "level": "entity",
+    "entity_type": "label",
+    "duplicate_id": "f6b8fb74a63116d6",
+    "duplicate_name": "bug",
+    "canonical_id": "f6b8fb74a63116d6",
+    "canonical_name": "bug",
+    "name_similarity": 1.0,
+    "reason": "exact normalized name match"
+  },
+  {
+    "level": "entity",
+    "entity_type": "other",
+    "duplicate_id": "a3d8d9efbffc3e68",
+    "duplicate_name": "Comment 5318516837",
+    "canonical_id": "963783aa6fa176c2",
+    "canonical_name": "Comment 5319858788",
+    "name_similarity": 0.833,
+    "reason": "name similarity 0.83 >= threshold 0.82"
+  },
+  {
+    "level": "entity",
+    "entity_type": "other",
+    "duplicate_id": "d12c331d09935048",
+    "duplicate_name": "Comment 5308448031",
+    "canonical_id": "f8e98d292c835913",
+    "canonical_name": "Comment 5308441455",
+    "name_similarity": 0.833,
+    "reason": "name similarity 0.83 >= threshold 0.82"
+  },
+  {
+    "level": "claim",
+    "duplicate_id": "f15a51913847b4b5",
+    "canonical_id": "45c0a76f96900125",
+    "key": [
+      "ClaimKind.RELATIONSHIP",
+      "03dadbbc518fde94",
+      "authored_by",
+      "7d4f07b9359a2dce",
+      "None"
+    ],
+    "reason": "identical (kind, subject, predicate, object, value)"
+  },
+  {
+    "level": "claim",
+    "duplicate_id": "d7c285a9ee24a04c",
+    "canonical_id": "978462a110a9890d",
+    "key": [
+      "ClaimKind.STATUS_CHANGE",
+      "03dadbbc518fde94",
+      "status",
+      "None",
+      "open"
+    ],
+    "reason": "identical (kind, subject, predicate, object, value)"
+  },
+  {
+    "level": "claim",
+    "duplicate_id": "2a27ff81135ca1a5",
+    "canonical_id": "45c0a76f96900125",
+    "key": [
+      "ClaimKind.RELATIONSHIP",
+      "03dadbbc518fde94",
+      "authored_by",
+      "7d4f07b9359a2dce",
+      "None"
+    ],
+    "reason": "identical (kind, subject, predicate, object, value)"
+  },
+  {
+    "level": "claim",
+    "duplicate_id": "b5fac88f752a8fb5",
+    "canonical_id": "978462a110a9890d",
+    "key": [
+      "ClaimKind.STATUS_CHANGE",
+      "03dadbbc518fde94",
+      "status",
+      "None",
+      "open"
+    ],
+    "reason": "identical (kind, subject, predicate, object, value)"
+  },
+  {
+    "level": "claim",
+    "duplicate_id": "76ed5082bf8d1193",
+    "canonical_id": "1bd108a648113f2b",
+    "key": [
+      "ClaimKind.STATUS_CHANGE",
+      "03dadbbc518fde94",
+      "status",
+      "None",
+      "closed"
+    ],
+    "reason": "identical (kind, subject, predicate, object, value)"
+  },
+  {
+    "level": "claim",
+    "duplicate_id": "5218a39984cda42a",
+    "canonical_id": "7830690c122b8440",
+    "key": [
+      "ClaimKind.RELATIONSHIP",
+      "f8e98d292c835913",
+      "authored_by",
+      "18c8f930c60ea7fb",
+      "None"
+    ],
+    "reason": "identical (kind, subject, predicate, object, value)"
+  }
+]

@@ -17,6 +17,8 @@ from .extraction import (
     extraction_to_context_pack,
 )
 from .llm_client import LLMClient, get_default_llm
+from .quality import apply_quality_gate
+from .redaction import RedactionResult, redact_source
 
 __all__ = [
     "Claim",
@@ -36,6 +38,9 @@ __all__ = [
     "extraction_to_context_pack",
     "LLMClient",
     "get_default_llm",
+    "apply_quality_gate",
+    "RedactionResult",
+    "redact_source",
 ]
 
 

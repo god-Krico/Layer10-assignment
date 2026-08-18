@@ -1,9 +1,9 @@
-# Layer10 Take-Home: Grounded Long-Term Memory (GitHub Issues)
+# AI Memory Layer — Grounded Long-Term Memory (GitHub Issues)
 
 ## Overview
 
-This repo implements the first pieces of a grounded long-term memory system on top of
-GitHub Issues as the public corpus. The system turns unstructured GitHub issues and
+This repo implements a grounded long-term memory system on top of GitHub
+Issues as the public corpus. The system turns unstructured GitHub issues and
 comments into:
 
 - A **normalized source layer** (`SourceMetadata`).
@@ -13,22 +13,22 @@ comments into:
 
 ## Project Structure
 
-- `layer10_memory/ontology.py` – Pydantic models for:
+- `ai_memory/ontology.py` – Pydantic models for:
   - `SourceMetadata` / `SourceType` (normalized artifacts from GitHub).
   - `Grounding` (mandatory evidence object for claims).
   - `Entity` / `EntityType` (canonical graph entities).
   - `Claim` / `ClaimKind` (claims about entities, with event/validity time).
   - `ContextPack` (container for retrieval responses).
-- `layer10_memory/graph.py` – `MemoryGraph` wrapper around a NetworkX
+- `ai_memory/graph.py` – `MemoryGraph` wrapper around a NetworkX
   `MultiDiGraph`, plus a typed `GraphNode` abstraction.
-- `layer10_memory/source_manager.py` – `SourceManager` that ingests GitHub Issues
+- `ai_memory/source_manager.py` – `SourceManager` that ingests GitHub Issues
   and comments into `SourceMetadata` objects using the public GitHub REST API.
 - `ingest_github.py` – CLI script that runs the `SourceManager` and writes
   normalized sources to JSON.
-- `layer10_memory/dedup.py` – artifact/entity/claim dedup and canonicalization.
-- `layer10_memory/llm_client.py` – pluggable `LLMClient` abstractions for OpenAI
+- `ai_memory/dedup.py` – artifact/entity/claim dedup and canonicalization.
+- `ai_memory/llm_client.py` – pluggable `LLMClient` abstractions for OpenAI
   and Anthropic, plus helpers for extracting JSON from model responses.
-- `layer10_memory/extraction.py` – extraction pipeline that:
+- `ai_memory/extraction.py` – extraction pipeline that:
   - Prompts an LLM to emit `ExtractionOutput` (entities + claims with groundings).
   - Validates and repairs malformed JSON using Pydantic and a repair loop.
   - Normalizes all `Grounding` objects (source ids and character offsets).
@@ -36,12 +36,23 @@ comments into:
   normalized sources and writes per-source extraction outputs.
 - `build_graph.py` – builds a deduplicated `MemoryGraph` from the extraction
   outputs and writes both a gpickle and a JSON summary.
-- `layer10_memory/retrieval.py` – retrieval utilities and a CLI that loads the
+- `ai_memory/retrieval.py` – retrieval utilities and a CLI that loads the
   graph and returns a grounded `ContextPack` for a query.
+- `ai_memory/quality.py` – confidence-based quality gate deciding which
+  deduplicated claims become durable memory.
+- `ai_memory/redaction.py` – tombstones a source and cascades removal to
+  claims that depended solely on it, with a full undo log.
+- `redact_source.py` – CLI wrapper around `redaction.py` for an already-built
+  graph.
+- `examples/` – checked-in outputs (graph, merge log, quality report, example
+  context packs, a redaction demo) from a real run against
+  `huggingface/transformers` — see `examples/README.md`.
 
 ## Installation
 
 ```bash
+git clone https://github.com/god-Krico/AI-Memory-Layer.git
+cd AI-Memory-Layer
 python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -57,7 +68,7 @@ export GITHUB_TOKEN=ghp_your_token_here  # On Windows use `$env:GITHUB_TOKEN="..
 
 - **`rule_based`** (default): No API key, no local model. Uses heuristics to extract entities (author, repo, issue, labels, @mentions) and claims (title, authored_by, has_label, mentions, body excerpt) with proper groundings. Ideal for students and demos.
 - **`ollama`**: Free, runs a model locally. Install [Ollama](https://ollama.com), run `ollama pull llama3.2`, then use `--mode ollama`. No API key.
-- **`llm`**: Uses OpenAI or Anthropic (requires API key). Set `L10_LLM_PROVIDER=openai` or `anthropic` and the corresponding API key.
+- **`llm`**: Uses OpenAI or Anthropic (requires API key). Set `MEMORY_LLM_PROVIDER=openai` or `anthropic` and the corresponding API key.
 
 ## Ingesting GitHub Issues
 
@@ -134,14 +145,46 @@ This will:
 - Deduplicate artifacts (near-identical issues/comments).
 - Canonicalize entities (merge aliases like `Ashwin` and `ashwin-mankar`).
 - Deduplicate claims while merging evidence (`Grounding` objects).
+- Write `data/merge_log.json`: an audit trail of every source/entity/claim
+  merge (which id was folded into which, and why), so a bad merge can be
+  spotted and manually reversed.
+- Run a quality gate over the deduplicated claims (see below) and write
+  `data/quality_gate_report.json` showing what was dropped and why.
 - Build a `MemoryGraph` (entities + claims + sources) and save it to disk.
+
+Curated example outputs from a real run (23 GitHub sources from
+`huggingface/transformers`) are checked into [`examples/`](examples/README.md),
+including the graph, merge log, quality report, and a few example
+`ContextPack`s — see that directory for details.
+
+## Redacting / Deleting a Source
+
+Sources sometimes need to be removed after the fact (a deleted GitHub
+comment, a redaction request). `redact_source.py` tombstones a source in an
+already-built graph and cascades the change to dependent claims, without
+mutating the original graph file:
+
+```bash
+python redact_source.py --graph data/memory_graph.gpickle --source-id <source_id> \
+  --graph-output data/memory_graph_redacted.gpickle --log-output data/redaction_log.json
+```
+
+- The source node is kept (so ids/edges elsewhere don't dangle) but its
+  `title`/`body`/`raw` are scrubbed and `is_redacted`/`redacted_at` are set.
+- Any claim whose *only* evidence came from that source is removed — it can
+  no longer be defended as memory.
+- Any claim with other surviving groundings just has that source's
+  groundings stripped out and stays in the graph.
+- `redaction_log.json` records the original source content and every dropped
+  claim in full, so the redaction is auditable and can be replayed backwards
+  if it turns out to have been a mistake.
 
 ## Querying the Memory Graph
 
 To ask a question and get a grounded context pack:
 
 ```bash
-python -m layer10_memory.retrieval --graph data/memory_graph.gpickle --query "Which issues mention NaN gradients?"
+python -m ai_memory.retrieval --graph data/memory_graph.gpickle --query "Which issues mention NaN gradients?"
 ```
 
 You will see a list of top claims, with truncated evidence excerpts and implicit
@@ -149,7 +192,7 @@ links back to the originating sources (via their ids). To write an example
 `ContextPack` to JSON for your submission, use:
 
 ```bash
-python -m layer10_memory.retrieval --graph data/memory_graph.gpickle --query "Which issues mention NaN gradients?" --json-output data/contextpack_nan_gradients.json
+python -m ai_memory.retrieval --graph data/memory_graph.gpickle --query "Which issues mention NaN gradients?" --json-output data/contextpack_nan_gradients.json
 ```
 
 You can repeat this for a few representative queries to build a small library of
@@ -212,6 +255,13 @@ GitHub issue or comment.
       - `has_label` membership claims.
       - `mentions` relationships for each `@username` in the body.
       - `body` comment claims with a truncated excerpt (first 500 chars).
+      - `STATUS_CHANGE` claims for issues, derived from the GitHub `state`/
+        `closed_at` fields rather than free text: an `open` claim with
+        `valid_from=created_at` (and `valid_to=closed_at` if closed), plus a
+        `closed` claim with `valid_from=closed_at` and `valid_to=None` if the
+        issue is closed. This is what makes "is this issue currently closed"
+        vs "was this issue open at some point" both answerable from the same
+        claim history instead of only tracking the latest state.
 - **LLM-based extractor** (`extract_from_source`):
   - Uses a Pydantic JSON schema (`ExtractionOutput.model_json_schema()`),
     instruction prompts, and a repair loop:
@@ -228,12 +278,28 @@ GitHub issue or comment.
     - Synthesizes a fallback grounding if a claim has none (using the first
       200 characters of the text).
 - **Versioning**:
-  - The schema and prompts are defined in code; versioning is done via git:
-    - Changes to `ExtractionOutput`, `Entity`, `Claim`, or prompts are captured
-      in commits.
-    - In a production setting, you would attach `schema_version` and
-      `prompt_version` fields to outputs; this codebase is structured to make
-      such an extension straightforward.
+  - Every `ExtractionOutput` carries a `schema_version` (bumped when
+    `Entity`/`Claim`/`Grounding` fields change in a backfill-worthy way) and
+    an `extractor_version` (e.g. `rule_based@1.1.0` or
+    `llm_prompt@1.0.0:gpt-4.1-mini`) identifying exactly which extractor and,
+    for LLM mode, which model produced it.
+  - Because this is stored per-source-record in `data/extracted.json`, you can
+    filter for records with a stale `extractor_version` and re-run just those
+    through `run_extraction.py` when the ontology or prompt changes, instead
+    of reprocessing the whole corpus.
+  - Changes to the schema/prompts themselves are still tracked via git commits
+    on top of this.
+- **Quality gates** (`ai_memory/quality.py`):
+  - `apply_quality_gate` decides which deduplicated claims become durable
+    memory: claims backed by more than one distinct source (cross-evidence
+    support) only need `confidence >= 0.5`; single-source claims need
+    `confidence >= 0.7`.
+  - `build_graph.py` runs this automatically and writes
+    `data/quality_gate_report.json` listing what was dropped and why, so a
+    human can review borderline cases before raising/lowering the bar.
+  - This is deliberately simple (a threshold, not a classifier) but gives the
+    pipeline an explicit seam to add more signals later — source trust,
+    age-based decay, human-review flags — without touching extraction.
 
 ## Design: Deduplication & Canonicalization
 
@@ -260,6 +326,16 @@ GitHub issue or comment.
     - Taking the maximum confidence as a heuristic.
   - This maintains both a canonical claim and a full audit trail of supporting
     evidence across sources.
+- **Reversibility & audit** (`merge_log.json`):
+  - `dedup_sources`, `canonicalize_entities`, and `dedup_claims` each return a
+    merge log entry per merge: the duplicate id, the canonical id it was
+    folded into, and the reason (exact match, or a name-similarity score for
+    entities).
+  - `build_graph.py` concatenates these into `data/merge_log.json`. Because
+    every entry names both ids and the reason, undoing a specific bad merge
+    means re-running the graph build with that pair's similarity threshold
+    excluded (or, for a store with real update history, replaying the log
+    backwards) rather than rebuilding from scratch.
 
 ## Design: Memory Graph & Time Semantics
 
@@ -280,8 +356,21 @@ GitHub issue or comment.
     - Represent the period over which the claim is considered true.
     - For simple facts (`title`, `has_label`), `valid_from` is the issue
       creation/update; `valid_to` may be left `None` for “still true”.
-  - In a larger system, status changes (e.g., `open -> closed`) can be modeled
-    as `STATUS_CHANGE` claims with precise `event_time` and validity windows.
+  - This is implemented, not just described: the rule-based extractor emits
+    `STATUS_CHANGE` claims for issue `open`/`closed` transitions (see
+    "Design: Extraction" above), so `search_memory` can return "is this
+    currently closed" as a distinct, separately-grounded claim from "was this
+    ever open" rather than only ever seeing the latest state.
+- **Deletions & redactions** (`ai_memory/redaction.py`, `redact_source.py`):
+  - Redacting a source scrubs its content and marks `is_redacted=True` but
+    keeps the node (so ids elsewhere don't dangle), then cascades: claims that
+    depended *only* on that source are removed (no longer defensible as
+    memory), while claims with other groundings just lose that one piece of
+    evidence and stay.
+  - The operation writes an undo log containing the original source content
+    and every dropped claim in full, and never mutates the input graph file
+    in place — it writes a new graph file — so a redaction can be reviewed,
+    audited, or reversed before it's treated as final.
 
 ## Design: Retrieval & Grounding
 
@@ -313,9 +402,11 @@ GitHub issue or comment.
       entities for the current query.
   - This makes the memory graph explorable and auditable end-to-end.
 
-## Adapting to Layer10’s Environment (Email, Slack, Jira/Linear)
+## Adapting to a Team Knowledge Environment (Email, Slack, Jira/Linear)
 
-Although this implementation targets GitHub Issues, the design generalizes:
+Although this implementation targets GitHub Issues, the design generalizes to a
+broader organizational memory system covering email, chat, docs, and
+structured trackers:
 
 - **Ontology changes**:
   - Add new `SourceType` values for `email`, `slack_message`, `jira_issue`,

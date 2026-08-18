@@ -105,6 +105,14 @@ def search_memory(
 
 
 def cli() -> None:
+    # Evidence excerpts come from arbitrary GitHub text (em dashes, curly
+    # quotes, emoji); on Windows the console default codepage can't encode
+    # them, so make stdout tolerant instead of crashing mid-print.
+    import sys
+
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")
+
     parser = argparse.ArgumentParser(
         description="Query the MemoryGraph and return a grounded ContextPack."
     )

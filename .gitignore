@@ -7,8 +7,11 @@ __pycache__/
 .venv/
 venv/
 
-# Dataset
+# Dataset (raw ingestion working directory; regenerate via the README steps)
 data/
+
+# Curated outputs for submission are tracked on purpose:
+!examples/
 
 # OS
 .DS_Store

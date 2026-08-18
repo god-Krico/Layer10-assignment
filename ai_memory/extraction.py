@@ -5,7 +5,7 @@ import json
 import re
 from typing import Any, List, Tuple
 
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, Field, ValidationError
 
 from .llm_client import LLMClient, extract_json_from_text
 from .ontology import (
@@ -20,6 +20,13 @@ from .ontology import (
 )
 
 
+# Bump when Entity/Claim/Grounding fields or extraction prompts change in a way
+# that would make old ExtractionOutput records stale and worth backfilling.
+SCHEMA_VERSION = "1.0.0"
+RULE_BASED_EXTRACTOR_VERSION = "rule_based@1.1.0"
+LLM_PROMPT_VERSION = "llm_prompt@1.0.0"
+
+
 class ExtractionOutput(BaseModel):
     """
     Structured extraction result for a single source artifact.
@@ -29,6 +36,15 @@ class ExtractionOutput(BaseModel):
 
     entities: List[Entity]
     claims: List[Claim]
+    schema_version: str = Field(default=SCHEMA_VERSION)
+    extractor_version: str = Field(
+        default="unknown",
+        description=(
+            "Identifies which extractor/prompt produced this output, e.g. "
+            "'rule_based@1.1.0' or 'llm_prompt@1.0.0:gpt-4.1-mini'. Used to "
+            "decide what to backfill when the ontology or prompts change."
+        ),
+    )
 
 
 def _build_system_prompt() -> str:
@@ -174,13 +190,18 @@ def extract_from_source(source: SourceMetadata, llm: LLMClient, max_attempts: in
             data = json.loads(json_str)
             output = ExtractionOutput.model_validate(data)
             output = _repair_groundings(output, source)
+            output.extractor_version = f"{LLM_PROMPT_VERSION}:{getattr(llm, '_model', llm.__class__.__name__)}"
             return output
         except (json.JSONDecodeError, ValidationError) as exc:
             last_error = str(exc)
             continue
 
     # As a safety net, if all repair attempts fail, return an empty extraction.
-    return ExtractionOutput(entities=[], claims=[])
+    return ExtractionOutput(
+        entities=[],
+        claims=[],
+        extractor_version=f"{LLM_PROMPT_VERSION}:failed",
+    )
 
 
 def _stable_id(seed: str) -> str:
@@ -380,7 +401,65 @@ def extract_from_source_rule_based(source: SourceMetadata) -> ExtractionOutput:
                 )
             )
 
-    return ExtractionOutput(entities=entities, claims=claims)
+    # Status change claims (issues only): derived from structured GitHub
+    # metadata rather than free text, so groundings anchor to the raw field
+    # rather than a text offset. This is what lets retrieval distinguish
+    # "was open" (historical) from "is closed" (current).
+    if source.source_type == SourceType.GITHUB_ISSUE:
+        state = raw.get("state")
+        closed_at_raw = raw.get("closed_at")
+        closed_at = None
+        if closed_at_raw:
+            try:
+                from datetime import datetime as _dt
+
+                closed_at = _dt.fromisoformat(str(closed_at_raw).replace("Z", "+00:00"))
+            except ValueError:
+                closed_at = None
+
+        def status_grounding(value: str, ts) -> Grounding:
+            return Grounding(
+                source_id=source.id,
+                text_excerpt=f"(structured field) state={value}",
+                char_start=0,
+                char_end=0,
+                timestamp=ts,
+            )
+
+        if state:
+            claims.append(
+                Claim(
+                    id=_stable_id(f"claim:status:open:{source.id}"),
+                    kind=ClaimKind.STATUS_CHANGE,
+                    subject_entity_id=artifact_id,
+                    predicate="status",
+                    value="open",
+                    groundings=[status_grounding("open", source.created_at)],
+                    event_time=source.created_at,
+                    valid_from=source.created_at,
+                    valid_to=closed_at,
+                    confidence=1.0,
+                )
+            )
+            if state == "closed":
+                claims.append(
+                    Claim(
+                        id=_stable_id(f"claim:status:closed:{source.id}"),
+                        kind=ClaimKind.STATUS_CHANGE,
+                        subject_entity_id=artifact_id,
+                        predicate="status",
+                        value="closed",
+                        groundings=[status_grounding("closed", closed_at)],
+                        event_time=closed_at or source.updated_at,
+                        valid_from=closed_at or source.updated_at,
+                        valid_to=None,
+                        confidence=1.0,
+                    )
+                )
+
+    return ExtractionOutput(
+        entities=entities, claims=claims, extractor_version=RULE_BASED_EXTRACTOR_VERSION
+    )
 
 
 def extraction_to_context_pack(

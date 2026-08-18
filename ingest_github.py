@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from layer10_memory.source_manager import SourceManager
+from ai_memory.source_manager import SourceManager
 
 
 def main() -> None:

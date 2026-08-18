@@ -1,0 +1,296 @@
+{
+  "query": "labels bug enhancement",
+  "entities": [
+    {
+      "id": "f6b8fb74a63116d6",
+      "entity_type": "label",
+      "name": "bug",
+      "aliases": [
+        "bug"
+      ],
+      "attributes": {},
+      "created_at": null,
+      "updated_at": null,
+      "source_ids": [
+        "90ded0bbdcdbaa6d",
+        "c42304c1a2c7aa64"
+      ]
+    },
+    {
+      "id": "b858b5edf17026eb",
+      "entity_type": "issue",
+      "name": "Segfault on macOS (MPS) when loading a bf16 checkpoint with dtype=torch.float32 and device_map=\"auto\" (async loading)",
+      "aliases": [],
+      "attributes": {
+        "external_id": "48029",
+        "repo": "huggingface/transformers"
+      },
+      "created_at": "2026-08-17T13:39:28Z",
+      "updated_at": "2026-08-17T13:39:28Z",
+      "source_ids": [
+        "c42304c1a2c7aa64"
+      ]
+    },
+    {
+      "id": "2b9f2d8a55c5c760",
+      "entity_type": "issue",
+      "name": "HfArgumentParser cannot parse dict-typed dataclass fields from the CLI (registers them with type=dict)",
+      "aliases": [],
+      "attributes": {
+        "external_id": "48030",
+        "repo": "huggingface/transformers"
+      },
+      "created_at": "2026-08-17T13:41:50Z",
+      "updated_at": "2026-08-17T20:33:14Z",
+      "source_ids": [
+        "90ded0bbdcdbaa6d"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "8f7bd29774842618",
+      "kind": "membership",
+      "subject_entity_id": "2b9f2d8a55c5c760",
+      "predicate": "has_label",
+      "object_entity_id": "f6b8fb74a63116d6",
+      "value": null,
+      "groundings": [
+        {
+          "source_id": "90ded0bbdcdbaa6d",
+          "text_excerpt": "bug",
+          "char_start": 0,
+          "char_end": 3,
+          "timestamp": "2026-08-17T13:41:50Z"
+        }
+      ],
+      "event_time": null,
+      "valid_from": null,
+      "valid_to": null,
+      "confidence": 1.0
+    },
+    {
+      "id": "3ff8a14590b319f7",
+      "kind": "membership",
+      "subject_entity_id": "b858b5edf17026eb",
+      "predicate": "has_label",
+      "object_entity_id": "f6b8fb74a63116d6",
+      "value": null,
+      "groundings": [
+        {
+          "source_id": "c42304c1a2c7aa64",
+          "text_excerpt": "bug",
+          "char_start": 0,
+          "char_end": 3,
+          "timestamp": "2026-08-17T13:39:28Z"
+        }
+      ],
+      "event_time": null,
+      "valid_from": null,
+      "valid_to": null,
+      "confidence": 1.0
+    }
+  ],
+  "supporting_sources": [
+    {
+      "id": "90ded0bbdcdbaa6d",
+      "source_type": "github_issue",
+      "external_id": "48030",
+      "repo": "huggingface/transformers",
+      "url": "https://github.com/huggingface/transformers/issues/48030",
+      "author": "sergiopaniego",
+      "created_at": "2026-08-17T13:41:50Z",
+      "updated_at": "2026-08-17T20:33:14Z",
+      "title": "HfArgumentParser cannot parse dict-typed dataclass fields from the CLI (registers them with type=dict)",
+      "body": "### System Info\n\n- `transformers` version: 5.15.0\n- Platform: macOS-26.3.1-arm64-arm-64bit-Mach-O\n- Python version: 3.13.5\n\n(also reproduced on transformers 5.14.1; the parsing logic is platform-independent)\n\n### Who can help?\n\n_No response_\n\n### Information\n\n- [X] My own modified scripts\n\n### Tasks\n\n- [X] My own task or dataset (give details below)\n\n### Reproduction\n\n```python\nfrom dataclasses import dataclass, field\nfrom transformers import HfArgumentParser\n\n@dataclass\nclass Cfg:\n    kw: dict | None = field(default=None)\n\nparser = HfArgumentParser((Cfg,))\nparser.parse_args_into_dataclasses([\"--kw\", '{\"a\": false}'])\n# argparse error: argument --kw: invalid dict value: '{\"a\": false}'\n```\n\nTried JSON (with and without spaces), `k=v` and `k: v` formats: all fail. The cause is in `_parse_dataclass_field`: `list` fields have a special case (`type=<element>, nargs='+'`), but `dict` fields fall through to the generic branch, which registers the argument with `type=dict`, and `dict(\"<string>\")` raises.\n\nThe same happens for bare `dict` and `dict[str, Any]` annotations.\n\n### Expected behavior\n\ndict fields parse from the CLI (e.g. as JSON via `type=json.loads`), mirroring the existing special case for list fields. There is no backward-compatibility concern: passing a dict-typed argument from the CLI always errors today, so the change is purely additive.\n\nReal-world impact: downstream configs expose dict fields that currently cannot be set from example-script flags at all. For example TRL's `GRPOConfig.chat_template_kwargs` (needed to disable Qwen3's thinking mode) fails with `--chat_template_kwargs '{\"enable_thinking\": false}'` because `TrlParser` inherits from `HfArgumentParser`.\n\nI am happy to send a PR (small special case in `_parse_dataclass_field` + test) if this is welcome.\n",
+      "raw": {
+        "url": "https://api.github.com/repos/huggingface/transformers/issues/48030",
+        "repository_url": "https://api.github.com/repos/huggingface/transformers",
+        "labels_url": "https://api.github.com/repos/huggingface/transformers/issues/48030/labels{/name}",
+        "comments_url": "https://api.github.com/repos/huggingface/transformers/issues/48030/comments",
+        "events_url": "https://api.github.com/repos/huggingface/transformers/issues/48030/events",
+        "html_url": "https://github.com/huggingface/transformers/issues/48030",
+        "id": 5172509408,
+        "node_id": "I_kwDOCUB6oc8AAAABNE464A",
+        "number": 48030,
+        "title": "HfArgumentParser cannot parse dict-typed dataclass fields from the CLI (registers them with type=dict)",
+        "user": {
+          "login": "sergiopaniego",
+          "id": 17179696,
+          "node_id": "MDQ6VXNlcjE3MTc5Njk2",
+          "avatar_url": "https://avatars.githubusercontent.com/u/17179696?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/sergiopaniego",
+          "html_url": "https://github.com/sergiopaniego",
+          "followers_url": "https://api.github.com/users/sergiopaniego/followers",
+          "following_url": "https://api.github.com/users/sergiopaniego/following{/other_user}",
+          "gists_url": "https://api.github.com/users/sergiopaniego/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/sergiopaniego/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/sergiopaniego/subscriptions",
+          "organizations_url": "https://api.github.com/users/sergiopaniego/orgs",
+          "repos_url": "https://api.github.com/users/sergiopaniego/repos",
+          "events_url": "https://api.github.com/users/sergiopaniego/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/sergiopaniego/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [
+          {
+            "id": 3817266200,
+            "node_id": "MDU6TGFiZWwzODE3MjY2MjAw",
+            "url": "https://api.github.com/repos/huggingface/transformers/labels/bug",
+            "name": "bug",
+            "color": "d73a4a",
+            "default": true,
+            "description": null
+          }
+        ],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 1,
+        "created_at": "2026-08-17T13:41:50Z",
+        "updated_at": "2026-08-17T20:33:14Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "MEMBER",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "sub_issues_summary": {
+          "total": 0,
+          "completed": 0,
+          "percent_completed": 0
+        },
+        "issue_dependencies_summary": {
+          "blocked_by": 0,
+          "total_blocked_by": 0,
+          "blocking": 0,
+          "total_blocking": 0
+        },
+        "body": "### System Info\n\n- `transformers` version: 5.15.0\n- Platform: macOS-26.3.1-arm64-arm-64bit-Mach-O\n- Python version: 3.13.5\n\n(also reproduced on transformers 5.14.1; the parsing logic is platform-independent)\n\n### Who can help?\n\n_No response_\n\n### Information\n\n- [X] My own modified scripts\n\n### Tasks\n\n- [X] My own task or dataset (give details below)\n\n### Reproduction\n\n```python\nfrom dataclasses import dataclass, field\nfrom transformers import HfArgumentParser\n\n@dataclass\nclass Cfg:\n    kw: dict | None = field(default=None)\n\nparser = HfArgumentParser((Cfg,))\nparser.parse_args_into_dataclasses([\"--kw\", '{\"a\": false}'])\n# argparse error: argument --kw: invalid dict value: '{\"a\": false}'\n```\n\nTried JSON (with and without spaces), `k=v` and `k: v` formats: all fail. The cause is in `_parse_dataclass_field`: `list` fields have a special case (`type=<element>, nargs='+'`), but `dict` fields fall through to the generic branch, which registers the argument with `type=dict`, and `dict(\"<string>\")` raises.\n\nThe same happens for bare `dict` and `dict[str, Any]` annotations.\n\n### Expected behavior\n\ndict fields parse from the CLI (e.g. as JSON via `type=json.loads`), mirroring the existing special case for list fields. There is no backward-compatibility concern: passing a dict-typed argument from the CLI always errors today, so the change is purely additive.\n\nReal-world impact: downstream configs expose dict fields that currently cannot be set from example-script flags at all. For example TRL's `GRPOConfig.chat_template_kwargs` (needed to disable Qwen3's thinking mode) fails with `--chat_template_kwargs '{\"enable_thinking\": false}'` because `TrlParser` inherits from `HfArgumentParser`.\n\nI am happy to send a PR (small special case in `_parse_dataclass_field` + test) if this is welcome.\n",
+        "closed_by": null,
+        "reactions": {
+          "url": "https://api.github.com/repos/huggingface/transformers/issues/48030/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/huggingface/transformers/issues/48030/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "pinned_comment": null
+      },
+      "is_redacted": false,
+      "redacted_at": null
+    },
+    {
+      "id": "c42304c1a2c7aa64",
+      "source_type": "github_issue",
+      "external_id": "48029",
+      "repo": "huggingface/transformers",
+      "url": "https://github.com/huggingface/transformers/issues/48029",
+      "author": "sergiopaniego",
+      "created_at": "2026-08-17T13:39:28Z",
+      "updated_at": "2026-08-17T13:39:28Z",
+      "title": "Segfault on macOS (MPS) when loading a bf16 checkpoint with dtype=torch.float32 and device_map=\"auto\" (async loading)",
+      "body": "### System Info\n\n- `transformers` version: 5.15.0\n- Platform: macOS-26.3.1-arm64-arm-64bit-Mach-O\n- Python version: 3.13.5\n- PyTorch version (GPU?): 2.13.0 (False)\n- Accelerate version: 1.14.0\n- MPS available: True\n- Using distributed or parallel set-up in script?: No\n\n(also reproduced on transformers 5.14.1 and Python 3.11)\n\n### Who can help?\n\n@CyrilVallez\n\n### Information\n\n- [X] My own modified scripts\n\n### Tasks\n\n- [X] My own task or dataset (give details below)\n\n### Reproduction\n\n```python\nimport torch\nfrom transformers import AutoModelForCausalLM\n\nAutoModelForCausalLM.from_pretrained(\n    \"trl-internal-testing/tiny-Qwen3ForCausalLM\",  # any checkpoint stored in bf16\n    dtype=torch.float32,\n    device_map=\"auto\",  # resolves to MPS; {\"\": \"mps\"} also crashes\n)\n# -> SIGSEGV (exit 139). faulthandler places the crash in the worker threads of\n# core_model_loading._materialize_copy.\n```\n\nAll four conditions are required:\n\n1. checkpoint stored in bf16 (a checkpoint stored in f32 loads fine, e.g. `hf-internal-testing/tiny-random-LlamaForCausalLM`)\n2. requested `dtype=torch.float32` (forces a dtype conversion; loading as bf16 is fine)\n3. MPS target (`device_map=\"auto\"` or `{\"\": \"mps\"}`; `device_map=\"cpu\"` is fine)\n4. async loading active (the default). `HF_DEACTIVATE_ASYNC_LOAD=1` avoids the crash.\n\n**What we ruled out** (isolation attempts that do NOT reproduce):\n\n- pure torch: `ThreadPoolExecutor` workers doing `t.to(torch.float32).to(\"mps\")` -> OK\n- mmap-backed safetensors (`get_tensor`) converted to mps in workers -> OK\n- the exact `_materialize_copy` pattern (`get_slice`, `tensor[...]` inside the worker, combined `.to(device=\"mps\", dtype=torch.float32)`) with 1 and 8 workers -> OK\n\nSo the crash seems to be an interaction inside the full loading pipeline (workers materializing while the main thread also touches MPS), not a broken primitive.\n\n### Expected behavior\n\nModel loads, or a clean error.\n\nNote this combination is common in practice: TRL's `GRPOTrainer(model=\"...\")` passes `dtype=float32` + `device_map=\"auto\"` by default, so it segfaults on macOS for most modern (bf16) checkpoints.\n\n**Possible fix:** `convert_and_load_state_dict_in_model` already disables the thread pool for disk offload and on-the-fly quantization (each with its own reason). Adding an MPS carve-out to that same condition avoids the crash:\n\n```python\nor any((d == \"mps\" or getattr(d, \"type\", None) == \"mps\") for d in device_map.values())\n```\n\nHappy to send that PR if the carve-out is acceptable, or to test a deeper fix.\n",
+      "raw": {
+        "url": "https://api.github.com/repos/huggingface/transformers/issues/48029",
+        "repository_url": "https://api.github.com/repos/huggingface/transformers",
+        "labels_url": "https://api.github.com/repos/huggingface/transformers/issues/48029/labels{/name}",
+        "comments_url": "https://api.github.com/repos/huggingface/transformers/issues/48029/comments",
+        "events_url": "https://api.github.com/repos/huggingface/transformers/issues/48029/events",
+        "html_url": "https://github.com/huggingface/transformers/issues/48029",
+        "id": 5172494903,
+        "node_id": "I_kwDOCUB6oc8AAAABNE4CNw",
+        "number": 48029,
+        "title": "Segfault on macOS (MPS) when loading a bf16 checkpoint with dtype=torch.float32 and device_map=\"auto\" (async loading)",
+        "user": {
+          "login": "sergiopaniego",
+          "id": 17179696,
+          "node_id": "MDQ6VXNlcjE3MTc5Njk2",
+          "avatar_url": "https://avatars.githubusercontent.com/u/17179696?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/sergiopaniego",
+          "html_url": "https://github.com/sergiopaniego",
+          "followers_url": "https://api.github.com/users/sergiopaniego/followers",
+          "following_url": "https://api.github.com/users/sergiopaniego/following{/other_user}",
+          "gists_url": "https://api.github.com/users/sergiopaniego/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/sergiopaniego/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/sergiopaniego/subscriptions",
+          "organizations_url": "https://api.github.com/users/sergiopaniego/orgs",
+          "repos_url": "https://api.github.com/users/sergiopaniego/repos",
+          "events_url": "https://api.github.com/users/sergiopaniego/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/sergiopaniego/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [
+          {
+            "id": 3817266200,
+            "node_id": "MDU6TGFiZWwzODE3MjY2MjAw",
+            "url": "https://api.github.com/repos/huggingface/transformers/labels/bug",
+            "name": "bug",
+            "color": "d73a4a",
+            "default": true,
+            "description": null
+          }
+        ],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 0,
+        "created_at": "2026-08-17T13:39:28Z",
+        "updated_at": "2026-08-17T13:39:28Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "MEMBER",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "sub_issues_summary": {
+          "total": 0,
+          "completed": 0,
+          "percent_completed": 0
+        },
+        "issue_dependencies_summary": {
+          "blocked_by": 0,
+          "total_blocked_by": 0,
+          "blocking": 0,
+          "total_blocking": 0
+        },
+        "body": "### System Info\n\n- `transformers` version: 5.15.0\n- Platform: macOS-26.3.1-arm64-arm-64bit-Mach-O\n- Python version: 3.13.5\n- PyTorch version (GPU?): 2.13.0 (False)\n- Accelerate version: 1.14.0\n- MPS available: True\n- Using distributed or parallel set-up in script?: No\n\n(also reproduced on transformers 5.14.1 and Python 3.11)\n\n### Who can help?\n\n@CyrilVallez\n\n### Information\n\n- [X] My own modified scripts\n\n### Tasks\n\n- [X] My own task or dataset (give details below)\n\n### Reproduction\n\n```python\nimport torch\nfrom transformers import AutoModelForCausalLM\n\nAutoModelForCausalLM.from_pretrained(\n    \"trl-internal-testing/tiny-Qwen3ForCausalLM\",  # any checkpoint stored in bf16\n    dtype=torch.float32,\n    device_map=\"auto\",  # resolves to MPS; {\"\": \"mps\"} also crashes\n)\n# -> SIGSEGV (exit 139). faulthandler places the crash in the worker threads of\n# core_model_loading._materialize_copy.\n```\n\nAll four conditions are required:\n\n1. checkpoint stored in bf16 (a checkpoint stored in f32 loads fine, e.g. `hf-internal-testing/tiny-random-LlamaForCausalLM`)\n2. requested `dtype=torch.float32` (forces a dtype conversion; loading as bf16 is fine)\n3. MPS target (`device_map=\"auto\"` or `{\"\": \"mps\"}`; `device_map=\"cpu\"` is fine)\n4. async loading active (the default). `HF_DEACTIVATE_ASYNC_LOAD=1` avoids the crash.\n\n**What we ruled out** (isolation attempts that do NOT reproduce):\n\n- pure torch: `ThreadPoolExecutor` workers doing `t.to(torch.float32).to(\"mps\")` -> OK\n- mmap-backed safetensors (`get_tensor`) converted to mps in workers -> OK\n- the exact `_materialize_copy` pattern (`get_slice`, `tensor[...]` inside the worker, combined `.to(device=\"mps\", dtype=torch.float32)`) with 1 and 8 workers -> OK\n\nSo the crash seems to be an interaction inside the full loading pipeline (workers materializing while the main thread also touches MPS), not a broken primitive.\n\n### Expected behavior\n\nModel loads, or a clean error.\n\nNote this combination is common in practice: TRL's `GRPOTrainer(model=\"...\")` passes `dtype=float32` + `device_map=\"auto\"` by default, so it segfaults on macOS for most modern (bf16) checkpoints.\n\n**Possible fix:** `convert_and_load_state_dict_in_model` already disables the thread pool for disk offload and on-the-fly quantization (each with its own reason). Adding an MPS carve-out to that same condition avoids the crash:\n\n```python\nor any((d == \"mps\" or getattr(d, \"type\", None) == \"mps\") for d in device_map.values())\n```\n\nHappy to send that PR if the carve-out is acceptable, or to test a deeper fix.\n",
+        "closed_by": null,
+        "reactions": {
+          "url": "https://api.github.com/repos/huggingface/transformers/issues/48029/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/huggingface/transformers/issues/48029/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "pinned_comment": null
+      },
+      "is_redacted": false,
+      "redacted_at": null
+    }
+  ]
+}

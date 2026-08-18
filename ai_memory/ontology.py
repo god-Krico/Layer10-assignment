@@ -40,6 +40,13 @@ class SourceMetadata(BaseModel):
         default_factory=dict,
         description="Lossy but useful copy of the upstream payload for debugging",
     )
+    is_redacted: bool = Field(
+        default=False,
+        description="True once this source has been tombstoned (content removed)",
+    )
+    redacted_at: Optional[datetime] = Field(
+        default=None, description="When this source was redacted, if applicable"
+    )
 
 
 class Grounding(BaseModel):
